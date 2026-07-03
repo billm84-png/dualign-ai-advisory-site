@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Consulting</title>
+  <style>
+    :root {
+      --primary: #3b4cf5;
+      --accent: #3b4cf5;
+      --bg: #ffffff;
+      --surface: #f6f7f9;
+      --text: #0d1117;
+      --text-muted: #5b6470;
+      --border: #e1e4e8;
+      --radius: 8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); background: var(--bg); line-height: 1.5; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; height: auto; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    /* Navigation */
+    .site-nav { background: var(--bg); border-bottom: 1px solid var(--border); padding: 16px 0; position: sticky; top: 0; z-index: 10; }
+    .site-nav .inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { font-size: 18px; font-weight: 600; color: var(--text); }
+    .nav-cta { background: var(--primary); color: #fff; padding: 8px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; }
+    .nav-cta:hover { opacity: 0.9; text-decoration: none; }
+    /* Hero */
+    .hero { padding: 88px 0 72px; }
+    .hero-inner { max-width: 680px; }
+    .hero-eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); margin-bottom: 16px; }
+    .hero-title { font-size: 44px; font-weight: 700; line-height: 1.12; margin-bottom: 20px; }
+    .hero-subtitle { font-size: 18px; color: var(--text-muted); margin-bottom: 32px; max-width: 520px; line-height: 1.55; }
+    .hero-cta { display: inline-block; background: var(--primary); color: #fff; padding: 14px 32px; border-radius: 6px; font-size: 16px; font-weight: 600; }
+    .hero-cta:hover { opacity: 0.9; text-decoration: none; }
+    /* Sections */
+    .section { padding: 72px 0; }
+    .section:nth-child(even) { background: var(--surface); }
+    .section-eyebrow { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); margin-bottom: 12px; }
+    .section-title { font-size: 30px; font-weight: 600; margin-bottom: 8px; line-height: 1.2; }
+    .section-subtitle { font-size: 16px; color: var(--text-muted); margin-bottom: 48px; max-width: 540px; line-height: 1.55; }
+    /* Tier grid */
+    .tiers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .tier-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .tier-band { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); }
+    .tier-name { font-size: 17px; font-weight: 600; line-height: 1.3; }
+    .tier-price { font-size: 24px; font-weight: 700; color: var(--primary); display: flex; align-items: baseline; gap: 4px; }
+    .tier-recurring { font-size: 13px; font-weight: 400; color: var(--text-muted); }
+    .tier-deliverables { font-size: 14px; color: var(--text-muted); line-height: 1.5; flex: 1; }
+    /* About */
+    .about-content { max-width: 620px; }
+    .about-content p { font-size: 16px; color: var(--text-muted); line-height: 1.65; }
+    .logo { max-height: 56px; margin-bottom: 20px; display: block; }
+    /* Contact form */
+    .contact-form { display: flex; flex-direction: column; gap: 14px; max-width: 460px; }
+    .contact-form label, .webinar-form label { font-size: 14px; font-weight: 500; }
+    .contact-form input, .contact-form textarea,
+    .webinar-form input, .webinar-form textarea { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; font-size: 15px; font-family: inherit; background: var(--bg); color: var(--text); }
+    .contact-form input:focus, .contact-form textarea:focus,
+    .webinar-form input:focus, .webinar-form textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+    .form-heading { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .cta-btn { background: var(--primary); color: #fff; padding: 12px 28px; border: none; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; display: inline-block; }
+    .cta-btn:hover { opacity: 0.9; }
+    .cta-link { color: var(--primary); font-weight: 500; }
+    .form-status { font-size: 14px; color: var(--text-muted); min-height: 18px; }
+    /* Webinar */
+    .webinar-date { font-size: 15px; color: var(--primary); font-weight: 500; margin-bottom: 12px; }
+    .webinar-join { margin-bottom: 8px; }
+    .webinar-form { display: flex; flex-direction: column; gap: 12px; max-width: 400px; margin-top: 16px; }
+    /* Footer */
+    .site-footer { padding: 40px 0; border-top: 1px solid var(--border); }
+    .site-footer p { font-size: 13px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="site-nav">
+    <div class="container">
+      <div class="inner">
+        <span class="nav-brand">AI Consulting</span>
+        <a href="#contact" class="nav-cta">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="section hero" id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">manufacturing</p>
+        <h1 class="hero-title">AI Solutions for Dualign AI Advisory</h1>
+        <p class="hero-subtitle">Transform your business with practical, high-impact AI implementations tailored to your industry.</p>
+        <a href="#contact" class="hero-cta">Book a Discovery Call</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services (Value Ladder) -->
+  <section class="section services-section" id="services">
+    <div class="container">
+      <p class="section-eyebrow">Services</p>
+      <h2 class="section-title">Productized AI Offers</h2>
+      <p class="section-subtitle">Fixed-scope engagements with clear deliverables — no vague retainers.</p>
+      <div class="tiers-grid">
+        
+      <div class="tier-card">
+        <span class="tier-band">entry</span>
+        <h3 class="tier-name">AI Readiness Check</h3>
+        <div class="tier-price">$47</div>
+        <p class="tier-deliverables">30-min recorded assessment walkthrough + readiness score report</p>
+      </div>
+
+      <div class="tier-card">
+        <span class="tier-band">entry</span>
+        <h3 class="tier-name">Use Case Identification</h3>
+        <div class="tier-price">$97</div>
+        <p class="tier-deliverables">Top 3 AI use case recommendations with effort/impact ratings</p>
+      </div>
+
+      <div class="tier-card">
+        <span class="tier-band">entry</span>
+        <h3 class="tier-name">Quick-Win Roadmap</h3>
+        <div class="tier-price">$147</div>
+        <p class="tier-deliverables">90-day AI quick-win roadmap + implementation priority guide</p>
+      </div>
+
+      <div class="tier-card">
+        <span class="tier-band">mid</span>
+        <h3 class="tier-name">AI Strategy Workshop</h3>
+        <div class="tier-price">$297</div>
+        <p class="tier-deliverables">Half-day workshop (remote) + prioritized use case deck + next-step action plan</p>
+      </div>
+
+      <div class="tier-card">
+        <span class="tier-band">mid</span>
+        <h3 class="tier-name">Pilot Design Package</h3>
+        <div class="tier-price">$497</div>
+        <p class="tier-deliverables">AI pilot blueprint for one use case: scope, KPIs, vendor shortlist, risk summary</p>
+      </div>
+
+      <div class="tier-card">
+        <span class="tier-band">mid</span>
+        <h3 class="tier-name">AI Adoption Accelerator</h3>
+        <div class="tier-price">$997</div>
+        <p class="tier-deliverables">Full roadmap + two pilot blueprints + 60-day check-in coaching call</p>
+      </div>
+
+      <div class="tier-card">
+        <span class="tier-band">high</span>
+        <h3 class="tier-name">Fractional AI Lead (Quarterly)</h3>
+        <div class="tier-price">$5,997</div>
+        <p class="tier-deliverables">3-month engagement: strategy, vendor evaluation, pilot oversight, executive briefing</p>
+      </div>
+
+      <div class="tier-card">
+        <span class="tier-band">high</span>
+        <h3 class="tier-name">End-to-End AI Transformation</h3>
+        <div class="tier-price">$9,997</div>
+        <p class="tier-deliverables">6-month program: full roadmap, pilot delivery, change management, board presentation</p>
+      </div>
+
+      <div class="tier-card">
+        <span class="tier-band">recurring</span>
+        <h3 class="tier-name">AI Advisory Retainer</h3>
+        <div class="tier-price">$297/mo<span class="tier-recurring">/mo</span></div>
+        <p class="tier-deliverables">Monthly 1-hr advisory call + async Slack support + monthly trend brief</p>
+      </div>
+
+      <div class="tier-card">
+        <span class="tier-band">recurring</span>
+        <h3 class="tier-name">AI Maintenance &amp; Monitoring</h3>
+        <div class="tier-price">$497/mo<span class="tier-recurring">/mo</span></div>
+        <p class="tier-deliverables">Ongoing pilot monitoring, quarterly tune-up sessions, incident response support</p>
+      </div>
+
+      <div class="tier-card">
+        <span class="tier-band">custom</span>
+        <h3 class="tier-name">Custom Engagement</h3>
+        <div class="tier-price">Custom</div>
+        <p class="tier-deliverables">Scope defined per engagement — contact for a tailored proposal</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="section about-section" id="about">
+    <div class="container">
+      <p class="section-eyebrow">About</p>
+      <h2 class="section-title">Your AI Consulting Partner</h2>
+      <div class="about-content">
+        
+        <p>AI Consulting specializes in practical AI adoption for manufacturing businesses.
+        We help clients identify, prioritize, and implement AI use cases that deliver measurable results.</p>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <!-- Contact / CTA -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <p class="section-eyebrow">Get Started</p>
+      <h2 class="section-title">Ready to Explore AI?</h2>
+      <p class="section-subtitle">Tell us about your business and we will identify your highest-impact AI opportunities.</p>
+      <form class="contact-form" id="contact-form">
+        <label for="contact-name">Your Name</label>
+        <input type="text" id="contact-name" name="name" placeholder="Your name" required />
+        <label for="contact-email">Email Address</label>
+        <input type="email" id="contact-email" name="email" placeholder="Email address" required />
+        <label for="contact-company">Company (optional)</label>
+        <input type="text" id="contact-company" name="company" placeholder="Your company" />
+        <label for="contact-phone">Phone (optional)</label>
+        <input type="tel" id="contact-phone" name="phone" placeholder="Your phone number" />
+        <label for="contact-message">Message (optional)</label>
+        <textarea id="contact-message" name="message" rows="3" placeholder="What can we help you with?"></textarea>
+        <input
+          type="text"
+          name="honeypot"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          style="display:none !important; position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;"
+        />
+        <button type="submit" class="cta-btn">Send Message</button>
+        <p class="form-status" id="form-status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 AI Consulting. All rights reserved.</p>
+    </div>
+  </footer>
+
+  
+  <script>
+    var RELAY_URL = "https://funnel-relay.dualign.workers.dev/lead/088113d54c5972772ffb0392d09dbce66b5ceab1b40c33107d1143aaabd93080";
+    var ENGAGEMENT_ID = "4cfc4d29-3752-4a58-842a-0d4be006f55f";
+
+    function wireForm(formId, statusId, source) {
+      var form = document.getElementById(formId);
+      if (!form) return;
+      var status = document.getElementById(statusId);
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        if (status) status.textContent = "Sending…";
+        var fd = new FormData(form);
+        var data = { engagementId: ENGAGEMENT_ID, source: source };
+        fd.forEach(function(v, k) { data[k] = v; });
+        fetch(RELAY_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(data)
+        }).then(function() {
+          if (status) status.textContent = "Thank you! We will be in touch soon.";
+          form.reset();
+        }).catch(function() {
+          if (status) status.textContent = "Submission could not be saved right now. Please try again or contact us directly.";
+        });
+      });
+    }
+
+    wireForm("contact-form", "form-status", "contact");
+    wireForm("webinar-form", "webinar-status", "webinar");
+  </script>
+
+</body>
+</html>
